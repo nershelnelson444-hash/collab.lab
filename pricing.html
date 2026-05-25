@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pricing — co//ab.lab</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="home">
+  <!-- Dot Matrix Background -->
+  <div class="dot-bg">
+    <canvas id="dotCanvas"></canvas>
+    <div style="position:absolute;inset:0;background:radial-gradient(ellipse 70% 70% at 50% 50%, rgba(0,0,0,0.85) 0%, transparent 100%);"></div>
+  </div>
+  <div class="noise"></div>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <a class="nav-logo" href="index.html">
+      <img src="assets/logo.png" alt="co//ab.lab" />
+    </a>
+    <div class="nav-links">
+      <a class="nav-link" href="index.html#features" data-text="Features"><span>Features</span></a>
+      <a class="nav-link" href="index.html#about" data-text="How it works"><span>How it works</span></a>
+      <a class="nav-link" href="pricing.html" data-text="Pricing"><span>Pricing</span></a>
+    </div>
+    <div class="nav-actions">
+      <a href="signin.html" class="btn-ghost">Log In</a>
+      <a href="signup.html" class="btn-solid">Get Started</a>
+    </div>
+  </nav>
+
+  <main class="page">
+    <section class="section" style="padding-top: 180px;">
+      <div style="text-align: center;">
+        <div class="section-label reveal">Simple pricing</div>
+        <h2 class="section-title reveal" style="margin-bottom: 24px;">Start free.<br/><span>Scale when ready.</span></h2>
+        <p class="hero-sub reveal" style="margin: 0 auto 64px;">No hidden fees. No credit card required to start. Choose the plan that fits your agency's growth.</p>
+      </div>
+
+      <div class="pricing-grid reveal" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; max-width: 900px; margin: 0 auto;">
+        
+        <div class="feature-card" style="display: flex; flex-direction: column;">
+          <div class="feature-number" style="font-size: 24px; color: var(--text); opacity: 1;">Free</div>
+          <div style="font-family: var(--font-display); font-size: 48px; font-weight: 700; margin-bottom: 16px;">₹0<span style="font-size: 16px; color: var(--text-muted); font-weight: 400; font-family: var(--font-body);">/mo</span></div>
+          <div class="feature-desc" style="margin-bottom: 32px;">Perfect for solo freelancers just getting started.</div>
+          
+          <ul style="list-style: none; margin-bottom: 32px; display: flex; flex-direction: column; gap: 12px; font-size: 14px; color: var(--text-dim);">
+            <li style="display: flex; align-items: center; gap: 8px;"><span style="color: var(--green);">✓</span> Up to 5 clients</li>
+            <li style="display: flex; align-items: center; gap: 8px;"><span style="color: var(--green);">✓</span> All service categories</li>
+            <li style="display: flex; align-items: center; gap: 8px;"><span style="color: var(--green);">✓</span> Basic file storage</li>
+            <li style="display: flex; align-items: center; gap: 8px;"><span style="color: var(--green);">✓</span> Project status tracking</li>
+          </ul>
+          
+          <a href="signup.html" class="btn-hero-secondary" style="margin-top: auto; justify-content: center;">Get started free</a>
+        </div>
+
+        <div class="feature-card" style="display: flex; flex-direction: column; border-color: rgba(255,255,255,0.2); background: var(--surface-2);">
+          <div style="position: absolute; top: 16px; right: 16px; background: rgba(74,222,128,0.1); color: var(--green); padding: 4px 12px; border-radius: 20px; font-size: 11px; font-weight: 600;">POPULAR</div>
+          <div class="feature-number" style="font-size: 24px; color: var(--text); opacity: 1;">Pro</div>
+          <div style="font-family: var(--font-display); font-size: 48px; font-weight: 700; margin-bottom: 16px;">₹999<span style="font-size: 16px; color: var(--text-muted); font-weight: 400; font-family: var(--font-body);">/mo</span></div>
+          <div class="feature-desc" style="margin-bottom: 32px;">For growing agencies managing multiple clients.</div>
+          
+          <ul style="list-style: none; margin-bottom: 32px; display: flex; flex-direction: column; gap: 12px; font-size: 14px; color: var(--text-dim);">
+            <li style="display: flex; align-items: center; gap: 8px;"><span style="color: var(--green);">✓</span> Unlimited clients</li>
+            <li style="display: flex; align-items: center; gap: 8px;"><span style="color: var(--green);">✓</span> Domain expiry alerts</li>
+            <li style="display: flex; align-items: center; gap: 8px;"><span style="color: var(--green);">✓</span> Unlimited file storage</li>
+            <li style="display: flex; align-items: center; gap: 8px;"><span style="color: var(--green);">✓</span> Multi-currency pricing</li>
+            <li style="display: flex; align-items: center; gap: 8px;"><span style="color: var(--green);">✓</span> Advanced analytics</li>
+          </ul>
+          
+          <a href="signup.html" class="btn-hero-primary" style="margin-top: auto; justify-content: center; text-align: center;">Start Pro trial</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <div class="footer-logo"><img src="assets/logo.png" alt="co//ab.lab" /></div>
+      <div class="footer-links">
+        <a href="privacy.html" class="footer-link">Privacy</a>
+        <a href="terms.html" class="footer-link">Terms</a>
+        <a href="status.html" class="footer-link">Status</a>
+        <a href="docs.html" class="footer-link">Docs</a>
+      </div>
+      <div class="footer-copy">© 2026 co//ab.lab</div>
+    </footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

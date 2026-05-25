@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — co//ab.lab</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="dashboard">
+<div class="noise"></div>
+
+<!-- Sidebar Overlay (mobile) -->
+<div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+<!-- Sidebar Toggle (mobile) -->
+<button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle sidebar">
+  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" /></svg>
+</button>
+
+<div class="dashboard-layout">
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo"><img src="assets/logo.png" alt="co//ab.lab" /></div>
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Workspace</div>
+      <div class="sidebar-item active" data-view="overview">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m2.25 12 8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25" /></svg>
+        <span>Overview</span>
+      </div>
+      <div class="sidebar-item" data-view="clients">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 0 0 2.625.372 9.337 9.337 0 0 0 4.121-.952 4.125 4.125 0 0 0-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 0 1 8.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0 1 11.964-3.07M12 6.375a3.375 3.375 0 1 1-6.75 0 3.375 3.375 0 0 1 6.75 0Zm8.25 2.25a2.625 2.625 0 1 1-5.25 0 2.625 2.625 0 0 1 5.25 0Z" /></svg>
+        <span>Clients</span>
+        <span class="sidebar-badge" id="client-count-badge">0</span>
+      </div>
+      <div class="sidebar-item" data-view="members">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 0 0 3.741-.479 3 3 0 0 0-4.682-2.72m.94 3.198.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0 1 12 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 0 1 6 18.719m0 0a8.96 8.96 0 0 1 3.74-2.24m0 9a11.953 11.953 0 0 1-2.963-7.53m11.963 0a11.954 11.954 0 0 1-2.964 7.53m-1.405-14.078a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm-9.72 8.714a6.062 6.062 0 0 1-.079-.665c0-2.54 1.3-4.78 3.28-6.1m0 0a3.01 3.01 0 0 1-.828-4.08M15 9.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" /></svg>
+        <span>Members</span>
+        <span class="sidebar-badge" id="member-count-badge">0</span>
+      </div>
+      <div class="sidebar-item" data-view="domains">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 0 0 8.716-6.747M12 21a9.004 9.004 0 0 1-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 0 1 7.843 4.582M12 3a8.997 8.997 0 0 0-7.843 4.582m15.686 0A11.953 11.953 0 0 1 12 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0 1 21 12c0 .778-.099 1.533-.284 2.253M3 12a8.96 8.96 0 0 0 .284 2.253" /></svg>
+        <span>Domains</span>
+      </div>
+      <div class="sidebar-item" data-view="analytics">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v5.625c0 .621-.504 1.125-1.125 1.125h-2.25A1.125 1.125 0 0 1 3 18.75v-5.625ZM16.5 13.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 12 21 12.504 21 13.125v5.625c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125v-5.625ZM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v10.125c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V8.625Z" /></svg>
+        <span>Analytics</span>
+      </div>
+      <div class="nav-section-label">Settings</div>
+      <div class="sidebar-item" data-view="settings">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.325.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 0 1 1.37.49l1.296 2.247a1.125 1.125 0 0 1-.26 1.431l-1.003.827c-.293.241-.438.613-.43.992a7.723 7.723 0 0 1 0 .255c-.008.378.137.75.43.991l1.004.827c.424.35.534.955.26 1.43l-1.298 2.247a1.125 1.125 0 0 1-1.369.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.47 6.47 0 0 1-.22.128c-.331.183-.581.495-.644.869l-.213 1.281c-.09.543-.56.94-1.11.94h-2.594c-.55 0-1.019-.398-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 0 1-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 0 1-1.369-.49l-1.297-2.247a1.125 1.125 0 0 1 .26-1.431l1.004-.827c.292-.24.437-.613.43-.991a6.932 6.932 0 0 1 0-.255c.007-.38-.138-.751-.43-.992l-1.004-.827a1.125 1.125 0 0 1-.26-1.43l1.297-2.247a1.125 1.125 0 0 1 1.37-.491l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.086.22-.128.332-.183.582-.495.644-.869l.214-1.28Z" /><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" /></svg>
+        <span>Preferences</span>
+      </div>
+      <div class="sidebar-item" id="signout-btn">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0 0 13.5 3h-6a2.25 2.25 0 0 0-2.25 2.25v13.5A2.25 2.25 0 0 0 7.5 21h6a2.25 2.25 0 0 0 2.25-2.25V15M12 9l-3 3m0 0 3 3m-3-3h12.75" /></svg>
+        <span>Sign out</span>
+      </div>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <div class="user-avatar">JD</div>
+        <div class="user-info">
+          <div class="user-name">Jordan Dev</div>
+          <div class="user-role">Free Plan</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <div class="main-content">
+
+    <!-- Top Bar -->
+    <div class="top-bar">
+      <div style="display:flex;align-items:center;gap:8px;">
+        <div class="top-bar-path">
+          <span>Workspace</span><span>/</span>
+          <span style="color:var(--text-dim);" id="page-title">Overview</span>
+        </div>
+      </div>
+      <div class="top-bar-actions">
+        <button class="icon-btn" aria-label="Notifications" id="notif-btn">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M14.857 17.082a23.848 23.848 0 0 0 5.454-1.31A8.967 8.967 0 0 1 18 9.75V9A6 6 0 0 0 6 9v.75a8.967 8.967 0 0 1-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 0 1-5.714 0m5.714 0a3 3 0 1 1-5.714 0" /></svg>
+          <span class="notif-dot" id="notif-dot" style="display:none;"></span>
+        </button>
+        <button class="btn-sm" id="add-client-btn">+ Add Client</button>
+      </div>
+    </div>
+
+    <!-- Dashboard Content -->
+    <div class="dash-content">
+
+      <!-- ===== OVERVIEW VIEW ===== -->
+      <div id="view-overview" class="dash-view active">
+        <div class="welcome-banner" style="animation:fadeUp .5s ease both;">
+          <div>
+            <div class="welcome-greeting" id="welcome-date"></div>
+            <div class="welcome-name" id="welcome-name">Good morning, Jordan 👋</div>
+            <div style="font-size:13px;color:var(--text-muted);margin-top:6px;" id="welcome-summary"></div>
+          </div>
+        </div>
+
+        <div class="metrics-grid" style="animation:fadeUp .5s .1s both;">
+          <div class="metric-card">
+            <div class="metric-header">
+              <div class="metric-label">Total Clients</div>
+              <div class="metric-icon"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 0 0 2.625.372 9.337 9.337 0 0 0 4.121-.952 4.125 4.125 0 0 0-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 0 1 8.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0 1 11.964-3.07M12 6.375a3.375 3.375 0 1 1-6.75 0 3.375 3.375 0 0 1 6.75 0Zm8.25 2.25a2.625 2.625 0 1 1-5.25 0 2.625 2.625 0 0 1 5.25 0Z" /></svg></div>
+            </div>
+            <div class="metric-value" id="m-total">0</div>
+            <div class="metric-delta">All time</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-header">
+              <div class="metric-label">Ongoing</div>
+              <div class="metric-icon"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" /></svg></div>
+            </div>
+            <div class="metric-value" id="m-ongoing">0</div>
+            <div class="metric-delta delta-up">Active projects</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-header">
+              <div class="metric-label">Delayed</div>
+              <div class="metric-icon"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9 3.75h.008v.008H12v-.008Z" /></svg></div>
+            </div>
+            <div class="metric-value" id="m-delayed">0</div>
+            <div class="metric-delta delta-down">Past deadline</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-header">
+              <div class="metric-label">Delivered</div>
+              <div class="metric-icon"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" /></svg></div>
+            </div>
+            <div class="metric-value" id="m-delivered">0</div>
+            <div class="metric-delta delta-up">Completed</div>
+          </div>
+        </div>
+
+        <!-- Recent Clients Preview -->
+        <div class="dash-card" style="animation:fadeUp .5s .2s both;">
+          <div class="card-header">
+            <div class="card-title">Recent Clients</div>
+            <button class="btn-sm" onclick="switchView('clients')">View all →</button>
+          </div>
+          <div id="recent-clients-list" class="activity-list">
+            <div class="empty-state-small">No clients yet. Click "+ Add Client" to get started.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== CLIENTS VIEW ===== -->
+      <div id="view-clients" class="dash-view">
+        <!-- Search & Filter Bar -->
+        <div class="clients-toolbar">
+          <div class="search-box">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" /></svg>
+            <input type="text" id="client-search" placeholder="Search by client or brand name..." />
+          </div>
+          <div class="filter-group">
+            <select id="filter-status" class="filter-select">
+              <option value="all">All Status</option>
+              <option value="ongoing">Ongoing</option>
+              <option value="delayed">Delayed</option>
+              <option value="delivered">Delivered</option>
+            </select>
+            <select id="filter-category" class="filter-select">
+              <option value="all">All Categories</option>
+              <option value="Website Design">Website Design</option>
+              <option value="Mobile App">Mobile App</option>
+              <option value="E-Commerce Website">E-Commerce Website</option>
+              <option value="Video Editing">Video Editing</option>
+              <option value="Poster Design">Poster Design</option>
+              <option value="Logo Design">Logo Design</option>
+              <option value="Social Media Marketing">Social Media Marketing</option>
+              <option value="Content Writing">Content Writing</option>
+              <option value="SEO">SEO</option>
+              <option value="UI/UX Design">UI/UX Design</option>
+              <option value="Custom Software">Custom Software</option>
+              <option value="Automation">Automation</option>
+            </select>
+            <button class="btn-sm" id="download-clients-btn" style="background:rgba(255,255,255,0.06);border:1px solid var(--border);color:var(--text-dim);border-radius:var(--radius-pill);padding:9px 16px;font-size:12px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;">
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3v-1m-4-4-4 4m0 0-4-4m4 4V4"/></svg>
+              Download Details
+            </button>
+          </div>
+        </div>
+        <!-- Client Cards Grid -->
+        <div id="clients-grid" class="clients-grid">
+          <div class="empty-state" id="clients-empty">
+            <div class="empty-icon">👥</div>
+            <div class="empty-title">No clients yet</div>
+            <div class="empty-desc">Click the "+ Add Client" button to add your first client.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== DOMAINS VIEW ===== -->
+      <div id="view-domains" class="dash-view">
+        <div class="dash-card">
+          <div class="card-header">
+            <div class="card-title">Domain Tracker</div>
+            <div class="card-meta">Domains expiring soon are highlighted</div>
+          </div>
+          <div id="domains-list">
+            <div class="empty-state-small">No domains tracked yet. Add a domain when creating a client with a website or e-commerce project.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== SETTINGS VIEW ===== -->
+      <div id="view-settings" class="dash-view">
+        <div class="dash-card">
+          <div class="card-header"><div class="card-title">Preferences</div></div>
+          <div style="padding:20px 0;color:var(--text-muted);font-size:14px;">Settings coming soon. For now, all your data is stored locally in your browser.</div>
+        </div>
+      </div>
+
+      <!-- ===== MEMBERS VIEW ===== -->
+      <div id="view-members" class="dash-view">
+        <div class="dash-card" style="margin-bottom:24px;">
+          <div class="card-header" style="display:flex;justify-content:space-between;align-items:center;">
+            <div class="card-title">Add Company Member</div>
+            <button class="btn-sm" id="toggle-add-member" style="padding:6px 12px;">+ Add Member</button>
+          </div>
+          <form id="member-form" style="display:none;padding:20px;border-top:1px solid var(--border);animation:fadeUp 0.3s ease both;">
+            <div class="form-row">
+              <div class="form-group">
+                <label>Full Name *</label>
+                <input type="text" id="m-name" required placeholder="e.g. Rahul Sharma" />
+              </div>
+              <div class="form-group">
+                <label>Role / Specialty *</label>
+                <select id="m-role" required>
+                  <option value="">Select role...</option>
+                  <option>Video Editor</option>
+                  <option>Poster Designer</option>
+                  <option>Web Developer</option>
+                  <option>App Developer</option>
+                  <option>UI/UX Designer</option>
+                  <option>Content Writer</option>
+                  <option>SEO Specialist</option>
+                  <option>Project Manager</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Email *</label>
+                <input type="email" id="m-email" required placeholder="rahul@agency.com" />
+              </div>
+              <div class="form-group">
+                <label>Phone Number</label>
+                <input type="tel" id="m-phone" placeholder="+91 98765 43210" />
+              </div>
+            </div>
+            <div class="form-group" style="margin-bottom:16px;">
+              <label>Avatar / Photo</label>
+              <input type="file" id="m-avatar" accept="image/*" class="file-input" />
+            </div>
+            <div style="display:flex;gap:10px;justify-content:flex-end;">
+              <button type="button" class="btn-auth-secondary" id="cancel-member" style="width:auto;padding:8px 20px;">Cancel</button>
+              <button type="submit" class="btn-auth-primary" style="width:auto;padding:8px 24px;">Save Member</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="clients-grid" id="members-grid">
+          <!-- Dynamically populated -->
+        </div>
+      </div>
+
+      <!-- ===== ANALYTICS VIEW ===== -->
+      <div id="view-analytics" class="dash-view">
+        <div class="metrics-grid" style="margin-bottom:24px;">
+          <div class="metric-card">
+            <div class="metric-header"><div class="metric-label">Estimated Revenue</div></div>
+            <div class="metric-value" id="a-revenue">₹0</div>
+            <div class="metric-delta delta-up">All projects</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-header"><div class="metric-label">Average Deal Size</div></div>
+            <div class="metric-value" id="a-avg-deal">₹0</div>
+            <div class="metric-delta delta-up">Per project</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-header"><div class="metric-label">Delivery Rate</div></div>
+            <div class="metric-value" id="a-delivery-rate">0%</div>
+            <div class="metric-delta">Completed tasks</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-header"><div class="metric-label">Delay Risk</div></div>
+            <div class="metric-value" id="a-delay-rate">0%</div>
+            <div class="metric-delta delta-down">Timeline alerts</div>
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns: 2fr 1fr; gap: 20px;">
+          <div class="dash-card">
+            <div class="card-header"><div class="card-title">Projects Breakdown by Category</div></div>
+            <div style="padding:20px;" id="analytics-categories-chart">
+              <!-- Dynamically populated progress bars -->
+            </div>
+          </div>
+          <div class="dash-card">
+            <div class="card-header"><div class="card-title">Monthly Growth</div></div>
+            <div style="padding:20px;height:180px;display:flex;align-items:flex-end;justify-content:space-between;gap:8px;" id="analytics-growth-chart">
+              <!-- Dynamically populated bars -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /dash-content -->
+  </div><!-- /main-content -->
+
+</div><!-- /dashboard-layout -->
+
+<!-- ===== ADD / EDIT CLIENT MODAL ===== -->
+<div class="modal-overlay" id="client-modal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <div class="modal-title" id="modal-title">Add New Client</div>
+      <button class="modal-close" id="modal-close">&times;</button>
+    </div>
+    <form id="client-form" class="modal-form">
+      <input type="hidden" id="edit-id" />
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Client / Brand Name *</label>
+          <input type="text" id="f-name" required placeholder="e.g. Sunrise Studios" />
+        </div>
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="tel" id="f-phone" placeholder="+91 98765 43210" />
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Email *</label>
+          <input type="email" id="f-email" required placeholder="client@example.com" />
+        </div>
+        <div class="form-group">
+          <label>Address</label>
+          <input type="text" id="f-address" placeholder="City, Country" />
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Service Category *</label>
+          <select id="f-category" required>
+            <option value="">Select category...</option>
+            <option>Website Design</option>
+            <option>Mobile App</option>
+            <option>E-Commerce Website</option>
+            <option>Video Editing</option>
+            <option>Poster Design</option>
+            <option>Logo Design</option>
+            <option>Social Media Marketing</option>
+            <option>Content Writing</option>
+            <option>SEO</option>
+            <option>UI/UX Design</option>
+            <option>Custom Software</option>
+            <option>Automation</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Client Logo</label>
+          <input type="file" id="f-logo" accept="image/*" class="file-input" />
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Project Start Date *</label>
+          <input type="date" id="f-start" required />
+        </div>
+        <div class="form-group">
+          <label>Project Deadline *</label>
+          <input type="date" id="f-end" required />
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Project Price *</label>
+          <input type="number" id="f-price" required placeholder="5000" min="0" step="0.01" />
+        </div>
+        <div class="form-group">
+          <label>Currency</label>
+          <select id="f-currency">
+            <option value="INR">₹ INR</option>
+            <option value="USD">$ USD</option>
+            <option value="EUR">€ EUR</option>
+            <option value="GBP">£ GBP</option>
+            <option value="AED">د.إ AED</option>
+            <option value="AUD">A$ AUD</option>
+            <option value="CAD">C$ CAD</option>
+            <option value="SGD">S$ SGD</option>
+            <option value="JPY">¥ JPY</option>
+            <option value="SAR">﷼ SAR</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-divider"><span>Optional — Domain</span></div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Domain Name</label>
+          <input type="text" id="f-domain" placeholder="www.example.com" />
+        </div>
+        <div class="form-group">
+          <label>Domain Expiry Date</label>
+          <input type="date" id="f-domain-expiry" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Notes</label>
+        <textarea id="f-notes" rows="3" placeholder="Project notes, special requirements..."></textarea>
+      </div>
+
+      <div class="form-group">
+        <label>Attach Files (images, documents, etc.)</label>
+        <input type="file" id="f-files" multiple class="file-input" />
+        <div id="files-preview" class="files-preview"></div>
+      </div>
+
+      <div class="form-actions">
+        <button type="button" class="btn-auth-secondary" id="modal-cancel" style="width:auto;padding:12px 28px;">Cancel</button>
+        <button type="submit" class="btn-auth-primary" id="modal-submit" style="width:auto;padding:12px 36px;flex:1;">Save Client</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ===== CONFIRM DELIVER MODAL ===== -->
+<div class="modal-overlay" id="deliver-modal">
+  <div class="modal-content modal-sm">
+    <div class="modal-header">
+      <div class="modal-title">Confirm Delivery</div>
+      <button class="modal-close" id="deliver-close">&times;</button>
+    </div>
+    <div style="padding:24px 0;text-align:center;">
+      <div style="font-size:48px;margin-bottom:16px;">📦</div>
+      <div style="font-size:15px;color:var(--text-dim);margin-bottom:8px;">Are you sure you want to mark this project as delivered?</div>
+      <div style="font-size:13px;color:var(--text-muted);" id="deliver-client-name"></div>
+    </div>
+    <div class="form-actions">
+      <button class="btn-auth-secondary" id="deliver-cancel" style="width:auto;padding:12px 28px;">Cancel</button>
+      <button class="btn-auth-primary" id="deliver-confirm" style="width:auto;padding:12px 36px;flex:1;background:#4ade80;color:#000;">Confirm Delivery</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== NOTIFICATION PANEL ===== -->
+<div class="notif-panel" id="notif-panel">
+  <div class="notif-header">Notifications</div>
+  <div id="notif-list" class="notif-list">
+    <div class="empty-state-small">No notifications</div>
+  </div>
+</div>
+
+<!-- ===== CLIENT DETAIL MODAL ===== -->
+<div class="modal-overlay" id="detail-modal">
+  <div class="modal-content modal-lg">
+    <div class="modal-header">
+      <div class="modal-title" id="detail-title">Client Details</div>
+      <button class="modal-close" id="detail-close">&times;</button>
+    </div>
+    <div id="detail-body" class="detail-body"></div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

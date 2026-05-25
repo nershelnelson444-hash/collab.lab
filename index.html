@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>co//ab.lab — Freelance Client Management</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="home">
+
+  <!-- Dot Matrix Background -->
+  <div class="dot-bg">
+    <canvas id="dotCanvas"></canvas>
+    <div style="position:absolute;inset:0;background:radial-gradient(ellipse 70% 70% at 50% 50%, rgba(0,0,0,0.85) 0%, transparent 100%);"></div>
+    <div style="position:absolute;top:0;left:0;right:0;height:40%;background:linear-gradient(to bottom, #050505 0%, transparent 100%);"></div>
+    <div style="position:absolute;bottom:0;left:0;right:0;height:30%;background:linear-gradient(to top, #050505 0%, transparent 100%);"></div>
+  </div>
+  <div class="noise"></div>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <a class="nav-logo" href="index.html">
+      <img src="assets/logo.png" alt="co//ab.lab" />
+    </a>
+    <div class="nav-links">
+      <a class="nav-link" href="#features" data-text="Features"><span>Features</span></a>
+      <a class="nav-link" href="#about" data-text="How it works"><span>How it works</span></a>
+      <a class="nav-link" href="clients-showcase.html" data-text="Clients"><span>Clients</span></a>
+    </div>
+    <div class="nav-actions">
+      <a href="signin.html" data-nav="signin.html" class="btn-ghost">Log In</a>
+      <a href="signup.html" data-nav="signup.html" class="btn-solid">Get Started</a>
+    </div>
+  </nav>
+
+  <!-- Page -->
+  <main class="page">
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-eyebrow">
+        <span class="dot"></span>
+        Built for freelancers &amp; digital agencies
+      </div>
+
+      <h1 class="hero-title">
+        Every client.<br/><em>One place.</em>
+      </h1>
+
+      <p class="hero-sub">
+        Stop losing client details across spreadsheets, chats, and sticky notes. Manage projects, deadlines, deliverables, and domains — all in one clean workspace.
+      </p>
+
+      <div class="hero-actions">
+        <a href="signup.html" data-nav="signup.html" class="btn-hero-primary">Start for free</a>
+        <a href="signin.html" data-nav="signin.html" class="btn-hero-secondary">
+          <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M5.25 5.653c0-.856.917-1.398 1.667-.986l11.54 6.347a1.125 1.125 0 0 1 0 1.972l-11.54 6.347a1.125 1.125 0 0 1-1.667-.986V5.653Z" /></svg>
+          See how it works
+        </a>
+      </div>
+
+      <div class="hero-scroll">
+        <span>scroll</span>
+        <div class="scroll-line"></div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="section" id="features">
+      <div>
+        <div class="section-label reveal">Platform features</div>
+        <h2 class="section-title reveal">
+          Everything your agency<br/><span>needs to deliver.</span>
+        </h2>
+      </div>
+
+      <div class="features-grid reveal">
+        <!-- Card 1 -->
+        <div class="feature-card">
+          <div class="feature-number">01</div>
+          <div class="feature-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z" /></svg>
+          </div>
+          <div class="feature-title">Client Profiles</div>
+          <div class="feature-desc">Store every client's logo, contact details, address, and project category in a single, clean profile.</div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="feature-card">
+          <div class="feature-number">02</div>
+          <div class="feature-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5" /></svg>
+          </div>
+          <div class="feature-title">Deadline Tracking</div>
+          <div class="feature-desc">Set project start and end dates with a built-in calendar. Status updates automatically — ongoing, delayed, or delivered.</div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="feature-card">
+          <div class="feature-number">03</div>
+          <div class="feature-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 8.25h19.5M2.25 9h19.5m-16.5 5.25h6m-6 2.25h3m-3.75 3h15a2.25 2.25 0 0 0 2.25-2.25V6.75A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25v10.5A2.25 2.25 0 0 0 4.5 19.5Z" /></svg>
+          </div>
+          <div class="feature-title">Multi-Currency Pricing</div>
+          <div class="feature-desc">Log project value in any country's currency. Keep your revenue clear across every client engagement.</div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="feature-card">
+          <div class="feature-number">04</div>
+          <div class="feature-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 0 0 8.716-6.747M12 21a9.004 9.004 0 0 1-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 0 1 7.843 4.582M12 3a8.997 8.997 0 0 0-7.843 4.582m15.686 0A11.953 11.953 0 0 1 12 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0 1 21 12c0 .778-.099 1.533-.284 2.253M3 12a8.96 8.96 0 0 0 .284 2.253" /></svg>
+          </div>
+          <div class="feature-title">Domain Management</div>
+          <div class="feature-desc">Track purchased domains, expiry dates, and get notified before a client's domain lapses — never let one slip.</div>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="feature-card">
+          <div class="feature-number">05</div>
+          <div class="feature-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12.75V12A2.25 2.25 0 0 1 4.5 9.75h15A2.25 2.25 0 0 1 21.75 12v.75m-8.69-6.44-2.12-2.12a1.5 1.5 0 0 0-1.061-.44H4.5A2.25 2.25 0 0 0 2.25 6v12a2.25 2.25 0 0 0 2.25 2.25h15A2.25 2.25 0 0 0 21.75 18V9a2.25 2.25 0 0 0-2.25-2.25h-5.379a1.5 1.5 0 0 1-1.06-.44Z" /></svg>
+          </div>
+          <div class="feature-title">Files, Notes &amp; Assets</div>
+          <div class="feature-desc">Attach images, videos, documents, and notes to every client — like a Google Drive built into each project.</div>
+        </div>
+
+        <!-- Card 6 -->
+        <div class="feature-card">
+          <div class="feature-number">06</div>
+          <div class="feature-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904 9 18.75l-.813-2.846a4.5 4.5 0 0 0-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 0 0 3.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 0 0 3.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 0 0-3.09 3.09ZM18.259 8.715 18 9.75l-.259-1.035a3.375 3.375 0 0 0-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 0 0 2.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 0 0 2.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 0 0-2.456 2.456ZM16.894 20.567 16.5 21.75l-.394-1.183a2.25 2.25 0 0 0-1.423-1.423L13.5 18.75l1.183-.394a2.25 2.25 0 0 0 1.423-1.423l.394-1.183.394 1.183a2.25 2.25 0 0 0 1.423 1.423l1.183.394-1.183.394a2.25 2.25 0 0 0-1.423 1.423Z" /></svg>
+          </div>
+          <div class="feature-title">Smart Categories</div>
+          <div class="feature-desc">Tag clients by service — websites, mobile apps, e-commerce, video editing, poster design, and more digital services.</div>
+        </div>
+      </div>
+
+      <!-- Stats Row -->
+      <div class="stats-row reveal">
+        <div class="stat-item">
+          <div class="stat-value" data-count="3200" data-suffix="+">3.2k+</div>
+          <div class="stat-label">Agencies onboard</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value" data-count="18000" data-suffix="+">18k+</div>
+          <div class="stat-label">Clients managed</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value" data-count="99" data-suffix="%">99%</div>
+          <div class="stat-label">On-time delivery rate</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value" data-count="4.9" data-suffix="★">4.9★</div>
+          <div class="stat-label">User satisfaction</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How it works / About -->
+    <section class="section" id="about" style="padding-top:0;">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;">
+        <div class="reveal">
+          <div class="section-label">How it works</div>
+          <h2 class="section-title" style="margin-bottom:24px;">From chaos<br/>to clarity<br/><span>in minutes.</span></h2>
+          <p style="color:var(--text-muted);font-size:15px;line-height:1.8;margin-bottom:20px;">Most freelancers manage clients across WhatsApp, spreadsheets, email threads, and memory. That's how deadlines get missed and domains expire.</p>
+          <p style="color:var(--text-muted);font-size:15px;line-height:1.8;">co//ab.lab gives every client their own workspace — with contacts, files, timelines, and domains tracked in one place, always up to date.</p>
+        </div>
+        <div class="reveal" style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+          <div style="padding:24px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);">
+            <div style="font-family:var(--font-mono);font-size:11px;color:var(--text-muted);margin-bottom:12px;letter-spacing:0.05em;">ADD CLIENT</div>
+            <div style="font-family:var(--font-display);font-size:32px;font-weight:700;color:var(--text);">30s</div>
+            <div style="font-size:12px;color:var(--text-muted);">to onboard a new client</div>
+          </div>
+          <div style="padding:24px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);margin-top:24px;">
+            <div style="font-family:var(--font-mono);font-size:11px;color:var(--text-muted);margin-bottom:12px;letter-spacing:0.05em;">SERVICES</div>
+            <div style="font-family:var(--font-display);font-size:32px;font-weight:700;color:var(--text);">12+</div>
+            <div style="font-size:12px;color:var(--text-muted);">digital service categories</div>
+          </div>
+          <div style="padding:24px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);">
+            <div style="font-family:var(--font-mono);font-size:11px;color:var(--text-muted);margin-bottom:12px;letter-spacing:0.05em;">DOMAINS</div>
+            <div style="font-family:var(--font-display);font-size:32px;font-weight:700;color:var(--text);">0</div>
+            <div style="font-size:12px;color:var(--text-muted);">domains expired unnoticed</div>
+          </div>
+          <div style="padding:24px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);margin-top:24px;">
+            <div style="font-family:var(--font-mono);font-size:11px;color:var(--text-muted);margin-bottom:12px;letter-spacing:0.05em;">CURRENCIES</div>
+            <div style="font-family:var(--font-display);font-size:32px;font-weight:700;color:var(--text);">150+</div>
+            <div style="font-size:12px;color:var(--text-muted);">supported worldwide</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section reveal">
+      <div class="cta-inner">
+        <h2 class="cta-title">Ready to organise<br/>your agency?</h2>
+        <p class="cta-sub">Join thousands of freelancers and agencies already managing clients with co//ab.lab.</p>
+        <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+          <a href="signup.html" data-nav="signup.html" class="btn-hero-primary">Start for free</a>
+          <a href="signin.html" data-nav="signin.html" class="btn-hero-secondary">Sign in</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <div class="footer-logo">
+        <img src="assets/logo.png" alt="co//ab.lab" />
+      </div>
+      <div class="footer-links">
+        <a href="privacy.html" class="footer-link">Privacy</a>
+        <a href="terms.html" class="footer-link">Terms</a>
+        <a href="status.html" class="footer-link">Status</a>
+        <a href="docs.html" class="footer-link">Docs</a>
+      </div>
+      <div class="footer-copy">© 2026 co//ab.lab</div>
+    </footer>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

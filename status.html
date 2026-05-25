@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>System Status — co//ab.lab</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="home">
+  <!-- Navbar -->
+  <nav class="navbar">
+    <a class="nav-logo" href="index.html">
+      <img src="assets/logo.png" alt="co//ab.lab" />
+    </a>
+    <div class="nav-links">
+      <a class="nav-link" href="index.html#features" data-text="Features"><span>Features</span></a>
+      <a class="nav-link" href="index.html#about" data-text="How it works"><span>How it works</span></a>
+    </div>
+    <div class="nav-actions">
+      <a href="signin.html" class="btn-ghost">Log In</a>
+      <a href="signup.html" class="btn-solid">Get Started</a>
+    </div>
+  </nav>
+
+  <main class="page">
+    <section class="section" style="padding-top: 180px; max-width: 800px; text-align: center;">
+      <div class="section-label reveal">Platform Status</div>
+      <h1 class="section-title reveal" style="font-size: 48px; margin-bottom: 24px;">All systems operational</h1>
+      
+      <div class="reveal" style="display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 64px;">
+        <div style="width: 12px; height: 12px; background: #4ade80; border-radius: 50%; box-shadow: 0 0 12px #4ade80; animation: pulse 2s infinite;"></div>
+        <span style="color: var(--green); font-family: var(--font-mono); font-size: 14px; text-transform: uppercase; letter-spacing: 0.1em;">100% Uptime across all services</span>
+      </div>
+
+      <div class="features-grid reveal" style="grid-template-columns: 1fr; max-width: 600px; margin: 0 auto; text-align: left;">
+        <div class="feature-card" style="display: flex; justify-content: space-between; align-items: center; padding: 24px;">
+          <div class="feature-title" style="margin: 0;">Dashboard App</div>
+          <div style="color: var(--green); font-size: 14px; display: flex; align-items: center; gap: 8px;">✓ Operational</div>
+        </div>
+        <div class="feature-card" style="display: flex; justify-content: space-between; align-items: center; padding: 24px; border-radius: 0;">
+          <div class="feature-title" style="margin: 0;">API Gateway</div>
+          <div style="color: var(--green); font-size: 14px; display: flex; align-items: center; gap: 8px;">✓ Operational</div>
+        </div>
+        <div class="feature-card" style="display: flex; justify-content: space-between; align-items: center; padding: 24px; border-radius: 0 0 var(--radius) var(--radius);">
+          <div class="feature-title" style="margin: 0;">File Storage</div>
+          <div style="color: var(--green); font-size: 14px; display: flex; align-items: center; gap: 8px;">✓ Operational</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <div class="footer-logo"><img src="assets/logo.png" alt="co//ab.lab" /></div>
+      <div class="footer-links">
+        <a href="privacy.html" class="footer-link">Privacy</a>
+        <a href="terms.html" class="footer-link">Terms</a>
+        <a href="status.html" class="footer-link">Status</a>
+        <a href="docs.html" class="footer-link">Docs</a>
+      </div>
+      <div class="footer-copy">© 2026 co//ab.lab</div>
+    </footer>
+  </main>
+  
+  <style>
+    @keyframes pulse {
+      0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(74,222,128, 0.7); }
+      70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(74,222,128, 0); }
+      100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(74,222,128, 0); }
+    }
+  </style>
+  <script src="app.js"></script>
+</body>
+</html>
